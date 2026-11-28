@@ -17,6 +17,10 @@ defmodule Socho.LoadTest.Seed do
       sessions
 
   It ends by printing the env vars loadtest/participant.exs needs.
+
+  `clear/0` deletes everything `run/1` created, under the same database check.
+  Run it before `run/1` when the studies must be rebuilt, for example after
+  changing `Socho.LoadTest.IAT.nodes/0`.
   """
 
   import Ecto.Query
@@ -58,6 +62,28 @@ defmodule Socho.LoadTest.Seed do
       print_summary(database, accounts_count, public_study, client_study)
     else
       {:error, reason} -> raise failure_message(reason)
+    end
+  end
+
+  # Deleting a study also deletes its trials and submissions.
+  # Deleting a user also deletes their sessions.
+  def clear do
+    case check_database() do
+      {:ok, database} ->
+        {studies, _} =
+          Repo.delete_all(from s in Study, where: like(s.title, ^"#{@title_prefix}%"))
+
+        {accounts, _} =
+          Repo.delete_all(from u in User, where: like(u.email, ^"%@#{Accounts.email_domain()}"))
+
+        {clients, _} = Repo.delete_all(from c in Client, where: c.name == ^@client_name)
+
+        IO.puts(
+          "Cleared #{database}: #{studies} studies, #{accounts} accounts, #{clients} clients."
+        )
+
+      {:error, reason} ->
+        raise failure_message(reason)
     end
   end
 
@@ -139,7 +165,7 @@ defmodule Socho.LoadTest.Seed do
   end
 
   defp failure_message({:not_loadtest_database, database}),
-    do: "refusing to seed #{inspect(database)}: the database name must contain \"loadtest\""
+    do: "refusing to change #{inspect(database)}: the database name must contain \"loadtest\""
 
   defp failure_message(%Ecto.Changeset{} = changeset),
     do: "could not save #{inspect(changeset.data.__struct__)}: #{inspect(changeset.errors)}"
