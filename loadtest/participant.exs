@@ -23,12 +23,13 @@ defmodule Socho.Load.Participant do
 
   use Stampede.Scenario
 
-  alias Socho.LoadTest.{Accounts, IAT}
+  alias Socho.LoadTest.Accounts
   alias Stampede.{HTTP, LiveView, VU}
 
   @gzip {"accept-encoding", "gzip"}
   @typing_ms 3_000..8_000
   @dashboard_view_ms 1_000..3_000
+  @submission_file_path Path.join(__DIR__, "iat_submission.json")
 
   defstruct [
     :base_url,
@@ -83,7 +84,7 @@ defmodule Socho.Load.Participant do
       client_study_id: System.fetch_env!("SOCHO_CLIENT_STUDY_ID"),
       logged_in_share: parse_share(System.get_env("LOGGED_IN_SHARE", "0.5")),
       study_duration_ms: parse_seconds_range(System.get_env("SOCHO_THINK_SECONDS", "30-90")),
-      submission: IAT.submission(),
+      submission: @submission_file_path |> File.read!() |> Jason.decode!(),
       accounts_count: System.fetch_env!("SOCHO_ACCOUNTS") |> String.to_integer(),
       accounts_used: :atomics.new(1, [])
     }

@@ -4,6 +4,7 @@ Simulates participants taking an IAT study, using [Stampede](https://hex.pm/pack
 
 - `Socho.LoadTest.Seed` (in `lib/socho/load_test/`) creates a client, two IAT studies (one public, one for the client) and participant accounts. It ships in the release, so a deployed instance can seeds itself.
 - `participant.exs` is the scenario. Each virtual user (VU) is one visitor: it opens a study, loads its JS and CSS, waits while the study runs, and submits the results. Half the visits log in first and take the client study instead of the public one.
+- `iat_submission.json` is the results every VU posts: the rows jsPsych sends when a participant finishes the IAT.
 
 The seed refuses any database without `loadtest` in its name, because a reseed deletes the seeded studies' submissions and sessions.
 
@@ -107,6 +108,11 @@ Useful flags:
 
   ```bash
   kubectl exec deploy/socho-loadtest -- bin/socho rpc "Socho.LoadTest.Seed.clear()"
+  ```
+- If the IAT template changes, refresh `iat_submission.json` from a real run. Take the seeded public study once in a browser, then copy its trials out of the database:
+
+  ```bash
+  psql socho_loadtest -Atc "SELECT jsonb_pretty(data->'trials') FROM study_submissions ORDER BY inserted_at DESC LIMIT 1" > loadtest/iat_submission.json
   ```
 - A dev server is slower than production: it reloads code, logs more, and doesn't gzip static files. For realistic numbers, run against a deployed instance.
 - At 500 VUs on one laptop, Stampede and the server compete for CPU. Timings from such a run include its own delays. Run Stampede on another machine to measure the server alone.
