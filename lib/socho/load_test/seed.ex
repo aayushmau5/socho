@@ -18,9 +18,12 @@ defmodule Socho.LoadTest.Seed do
 
   It ends by printing the env vars loadtest/participant.exs needs.
 
+  Both studies are built from `priv/load_test/iat_study.json`. A study
+  can be exported with "Export Template" on Socho's settings page.
+
   `clear/0` deletes everything `run/1` created, under the same database check.
   Run it before `run/1` when the studies must be rebuilt, for example after
-  changing `Socho.LoadTest.IAT.nodes/0`.
+  changing `priv/load_test/iat_study.json`.
   """
 
   import Ecto.Query
@@ -28,12 +31,13 @@ defmodule Socho.LoadTest.Seed do
   alias Socho.{Clients, Repo, Studies}
   alias Socho.Accounts.{User, UserToken}
   alias Socho.Clients.Client
-  alias Socho.LoadTest.{Accounts, IAT}
+  alias Socho.LoadTest.Accounts
   alias Socho.Studies.{Study, Submission}
 
   @client_name "Load Test"
   @title_prefix "Load Test: "
   @insert_batch_size 1_000
+  @study_file "priv/load_test/iat_study.json"
 
   # Steps:
   #  1. Refuse unless the database name contains "loadtest"
@@ -45,7 +49,7 @@ defmodule Socho.LoadTest.Seed do
   #  7. Print the env vars participant.exs needs
   def run(opts \\ []) do
     accounts_count = Keyword.get(opts, :accounts, Accounts.default_count())
-    nodes = IAT.nodes()
+    nodes = study_nodes()
 
     with {:ok, database} <- check_database(),
          {:ok, client} <- find_or_create_client(),
@@ -115,9 +119,19 @@ defmodule Socho.LoadTest.Seed do
 
   defp find_or_create_draft(title, client_id, nodes) do
     case Repo.get_by(Study, title: title) do
-      nil -> Studies.create_study_with_trials(title, client_id, nodes)
+      nil -> Studies.import_template(title, client_id, nodes)
       %Study{} = study -> {:ok, study}
     end
+  end
+
+  defp study_nodes do
+    %{"nodes" => nodes} =
+      :socho
+      |> Application.app_dir(@study_file)
+      |> File.read!()
+      |> Jason.decode!()
+
+    nodes
   end
 
   defp delete_submissions(study_ids) do

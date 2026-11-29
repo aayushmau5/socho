@@ -2,9 +2,9 @@
 
 Simulates participants taking an IAT study, using [Stampede](https://hex.pm/packages/stampede).
 
-- `Socho.LoadTest.Seed` (in `lib/socho/load_test/`) creates a client, two IAT studies (one public, one for the client) and participant accounts. It ships in the release, so a deployed instance can seeds itself.
+- `Socho.LoadTest.Seed` (in `lib/socho/load_test/`) creates a client, two IAT studies (one public, one for the client) and participant accounts. Both studies come from `priv/load_test/iat_study.json`. It ships in the release, so a deployed instance can seeds itself.
 - `participant.exs` is the scenario. Each virtual user (VU) is one visitor: it opens a study, loads its JS and CSS, waits while the study runs, and submits the results. Half the visits log in first and take the client study instead of the public one.
-- `iat_submission.json` is the results every VU posts: the rows jsPsych sends when a participant finishes the IAT.
+- `iat_submission.json` is the results every VU posts: the rows jsPsych sends when a participant finishes the study in `iat_study.json`.
 
 The seed refuses any database without `loadtest` in its name, because a reseed deletes the seeded studies' submissions and sessions.
 
@@ -110,16 +110,19 @@ Useful flags:
 ## Notes
 
 - Every logged-in visit uses a new account. When they run out, iterations fail with "used every seeded account". Reseed with more `accounts` and update `SOCHO_ACCOUNTS`.
-- The seed keeps existing studies. If you change `Socho.LoadTest.IAT.nodes/0`, run `Socho.LoadTest.Seed.clear()` before reseeding, and export the new IDs. It deletes the seeded studies, accounts and client, and refuses any database without `loadtest` in its name.
+- The seed keeps existing studies. If you change `priv/load_test/iat_study.json`, run `Socho.LoadTest.Seed.clear()` before reseeding, and export the new IDs. It deletes the seeded studies, accounts and client, and refuses any database without `loadtest` in its name.
 
   ```bash
   kubectl exec deploy/socho-loadtest -- bin/socho rpc "Socho.LoadTest.Seed.clear()"
   ```
-- If the IAT template changes, refresh `iat_submission.json` from a real run. Take the seeded public study once in a browser, then copy its trials out of the database:
+- If the IAT template changes, refresh both files so the study and its results still match:
+  1. Build the IAT in the study builder. On the study's settings page, click "Export Template" and save the file as `priv/load_test/iat_study.json`.
+  2. Clear and reseed, as above.
+  3. Take the seeded public study once in a browser, then copy its trials out of the database:
 
-  ```bash
-  psql socho_loadtest -Atc "SELECT jsonb_pretty(data->'trials') FROM study_submissions ORDER BY inserted_at DESC LIMIT 1" > loadtest/iat_submission.json
-  ```
+     ```bash
+     psql socho_loadtest -Atc "SELECT jsonb_pretty(data->'trials') FROM study_submissions ORDER BY inserted_at DESC LIMIT 1" > loadtest/iat_submission.json
+     ```
 - A dev server is slower than production: it reloads code, logs more, and doesn't gzip static files. For realistic numbers, run against a deployed instance.
 - At 500 VUs on one laptop, Stampede and the server compete for CPU. Timings from such a run include its own delays. Run Stampede on another machine to measure the server alone.
 - Stampede groups errors by exception type and shows one sample message, so "148x" under one message can be several different failures.

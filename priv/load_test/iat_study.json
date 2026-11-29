@@ -1,0 +1,4011 @@
+{
+  "nodes": [
+    {
+      "children": [],
+      "config": {
+        "auto_preload": false,
+        "images": [
+          "https://picsum.photos/seed/flower1/300",
+          "https://picsum.photos/seed/flower2/300",
+          "https://picsum.photos/seed/flower3/300",
+          "https://picsum.photos/seed/flower4/300",
+          "https://picsum.photos/seed/flower5/300",
+          "https://picsum.photos/seed/insect1/300",
+          "https://picsum.photos/seed/insect2/300",
+          "https://picsum.photos/seed/insect3/300",
+          "https://picsum.photos/seed/insect4/300",
+          "https://picsum.photos/seed/insect5/300"
+        ]
+      },
+      "extensions": {},
+      "node_type": "trial",
+      "plugin": "preload"
+    },
+    {
+      "children": [],
+      "config": {
+        "allow_backward": false,
+        "allow_keys": true,
+        "button_label_next": "Next",
+        "button_label_previous": "Previous",
+        "key_backward": "ArrowLeft",
+        "key_forward": "ArrowRight",
+        "page_label": "Page",
+        "pages": [
+          "<p>In this task you will categorize items as quickly and accurately as possible.</p><p>Use the <strong>E</strong> key or <strong>touch the left side</strong> of the screen for items on the left. Use the <strong>I</strong> key or <strong>touch the right side</strong> of the screen for items on the right.</p><p>If you press the wrong key, a red X will appear — press any key to continue.</p><p>Press the right arrow key, or tap the bottom of the screen, to begin.</p>"
+        ],
+        "show_clickable_nav": false,
+        "show_page_number": false
+      },
+      "extensions": {
+        "touchscreen-buttons": {
+          "buttons": [
+            {
+              "color": "#FF9B91",
+              "key": "ArrowRight",
+              "label": "",
+              "preset": "fill_bottom"
+            }
+          ],
+          "enabled": true
+        }
+      },
+      "node_type": "trial",
+      "plugin": "instructions"
+    },
+    {
+      "children": [
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Practice</h2><p>Categorize each image as <strong>Flowers</strong> (press <strong>E</strong> or touch left) or <strong>Insects</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Attribute Practice</h2><p>Categorize each image as <strong>Pleasant</strong> (press <strong>E</strong> or touch left) or <strong>Unpleasant</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Test</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Reversed Practice</h2><p>The categories have switched sides. Press <strong>E</strong> or touch left for <strong>Insects</strong> and press <strong>I</strong> or touch right for <strong>Flowers</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Test</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Practice</h2><p>Categorize each image as <strong>Flowers</strong> (press <strong>E</strong> or touch left) or <strong>Insects</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Attribute Practice</h2><p>Categorize each image as <strong>Unpleasant</strong> (press <strong>E</strong> or touch left) or <strong>Pleasant</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Unpleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Pleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Evil"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Laughter"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Test</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Reversed Practice</h2><p>The categories have switched sides. Press <strong>E</strong> or touch left for <strong>Insects</strong> and press <strong>I</strong> or touch right for <strong>Flowers</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Test</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Reversed Practice</h2><p>Categorize each image as <strong>Insects</strong> (press <strong>E</strong> or touch left) or <strong>Flowers</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Attribute Practice</h2><p>Categorize each image as <strong>Pleasant</strong> (press <strong>E</strong> or touch left) or <strong>Unpleasant</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Test</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Practice</h2><p>Categorize each image as <strong>Flowers</strong> (press <strong>E</strong> or touch left) or <strong>Insects</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Test</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Reversed Practice</h2><p>Categorize each image as <strong>Insects</strong> (press <strong>E</strong> or touch left) or <strong>Flowers</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Attribute Practice</h2><p>Categorize each image as <strong>Unpleasant</strong> (press <strong>E</strong> or touch left) or <strong>Pleasant</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Unpleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Pleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Evil"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Laughter"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Reversed Test</h2><p>Press <strong>E</strong> or touch left for <strong>Insects</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Flowers</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Insects",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Flowers",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined2_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Category Practice</h2><p>Categorize each image as <strong>Flowers</strong> (press <strong>E</strong> or touch left) or <strong>Insects</strong> (press <strong>I</strong> or touch right).</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "practice"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Practice</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_practice"
+            },
+            "randomize_order": true,
+            "repetitions": 1,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        },
+        {
+          "children": [],
+          "config": {
+            "button_layout": "grid",
+            "choices": [
+              "Begin Block"
+            ],
+            "enable_button_after": 0,
+            "grid_columns": "",
+            "grid_rows": "1",
+            "prompt": "",
+            "response_ends_trial": true,
+            "stimulus": "<h2>Combined Test</h2><p>Press <strong>E</strong> or touch left for <strong>Flowers</strong> or <strong>Pleasant</strong>.</p><p>Press <strong>I</strong> or touch right for <strong>Insects</strong> or <strong>Unpleasant</strong>.</p><p>Go as fast as you can while remaining accurate.</p>"
+          },
+          "extensions": {},
+          "node_type": "trial",
+          "plugin": "html-button-response"
+        },
+        {
+          "children": [
+            {
+              "children": [],
+              "config": {
+                "bottom_instructions": "<p>If you press the wrong key, a red X will appear. Press any key to continue.</p>",
+                "display_feedback": true,
+                "force_correct_key_press": false,
+                "html_when_wrong": "<span style='color: red; font-size: 80px'>X</span>",
+                "left_category_key": "e",
+                "left_category_label": [
+                  "Flowers",
+                  "Pleasant"
+                ],
+                "response_ends_trial": true,
+                "right_category_key": "i",
+                "right_category_label": [
+                  "Insects",
+                  "Unpleasant"
+                ],
+                "stim_key_association": "{{stim_key_association}}",
+                "stimulus": "{{stimulus}}",
+                "trial_duration": null
+              },
+              "extensions": {
+                "touchscreen-buttons": {
+                  "buttons": [
+                    {
+                      "color": "#FF9B91",
+                      "key": "e",
+                      "label": "←",
+                      "preset": "left"
+                    },
+                    {
+                      "color": "#FF9B91",
+                      "key": "i",
+                      "label": "→",
+                      "preset": "right"
+                    }
+                  ],
+                  "enabled": true
+                }
+              },
+              "node_type": "trial",
+              "plugin": "iat-html"
+            }
+          ],
+          "config": {
+            "data": {
+              "iat_type": "combined1_test"
+            },
+            "randomize_order": true,
+            "repetitions": 2,
+            "timeline_variables": [
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower1/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower2/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower3/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower4/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "<img src='https://picsum.photos/seed/flower5/300'>"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Joy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Love"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Peace"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Happy"
+              },
+              {
+                "stim_key_association": "left",
+                "stimulus": "Laughter"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect1/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect2/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect3/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect4/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "<img src='https://picsum.photos/seed/insect5/300'>"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Agony"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Terrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Horrible"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Nasty"
+              },
+              {
+                "stim_key_association": "right",
+                "stimulus": "Evil"
+              }
+            ]
+          },
+          "extensions": {},
+          "node_type": "timeline",
+          "plugin": null
+        }
+      ],
+      "config": {
+        "group_sizes": [
+          14,
+          14,
+          14,
+          14
+        ]
+      },
+      "extensions": {},
+      "node_type": "counterbalanced_group",
+      "plugin": null
+    },
+    {
+      "children": [],
+      "config": {
+        "button_layout": "grid",
+        "choices": [
+          "Finish"
+        ],
+        "enable_button_after": 0,
+        "grid_columns": "",
+        "grid_rows": "1",
+        "on_finish_function": "  var c1_practice   = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined1_practice' && x.rt >= 400 && x.rt < 10000; });\n  var c1_test       = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined1_test'     && x.rt >= 400 && x.rt < 10000; });\n  var c2_practice   = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined2_practice' && x.rt >= 400 && x.rt < 10000; });\n  var c2_test       = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined2_test'     && x.rt >= 400 && x.rt < 10000; });\n  var c1_pool       = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined1_practice' || x.iat_type === 'combined1_test')     && x.rt >= 400 && x.rt < 10000; });\n  var c2_pool       = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined2_practice' || x.iat_type === 'combined2_test')     && x.rt >= 400 && x.rt < 10000; });\n  var practice_pool = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined1_practice' || x.iat_type === 'combined2_practice') && x.rt >= 400 && x.rt < 10000; });\n  var test_pool     = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined1_test'     || x.iat_type === 'combined2_test')     && x.rt >= 400 && x.rt < 10000; });\n\n  var mean_c1 = c1_pool.select('rt').mean();\n  var mean_c2 = c2_pool.select('rt').mean();\n  var sd1 = practice_pool.select('rt').sd();\n  var sd2 = test_pool.select('rt').sd();\n  var d1 = (c2_practice.select('rt').mean() - c1_practice.select('rt').mean()) / sd1;\n  var d2 = (c2_test.select('rt').mean()     - c1_test.select('rt').mean())     / sd2;\n  var d = (d1 + d2) / 2;\n  data.iat_type = 'iat_summary';\n  data.d_score = d;\n  data.mean_c1 = mean_c1;\n  data.mean_c2 = mean_c2;\n",
+        "stimulus_function": "  var c1_practice   = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined1_practice' && x.rt >= 400 && x.rt < 10000; });\n  var c1_test       = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined1_test'     && x.rt >= 400 && x.rt < 10000; });\n  var c2_practice   = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined2_practice' && x.rt >= 400 && x.rt < 10000; });\n  var c2_test       = jsPsych.data.get().filterCustom(function(x){ return x.iat_type === 'combined2_test'     && x.rt >= 400 && x.rt < 10000; });\n  var c1_pool       = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined1_practice' || x.iat_type === 'combined1_test')     && x.rt >= 400 && x.rt < 10000; });\n  var c2_pool       = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined2_practice' || x.iat_type === 'combined2_test')     && x.rt >= 400 && x.rt < 10000; });\n  var practice_pool = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined1_practice' || x.iat_type === 'combined2_practice') && x.rt >= 400 && x.rt < 10000; });\n  var test_pool     = jsPsych.data.get().filterCustom(function(x){ return (x.iat_type === 'combined1_test'     || x.iat_type === 'combined2_test')     && x.rt >= 400 && x.rt < 10000; });\n\n  var mean_c1 = c1_pool.select('rt').mean();\n  var mean_c2 = c2_pool.select('rt').mean();\n  var sd1 = practice_pool.select('rt').sd();\n  var sd2 = test_pool.select('rt').sd();\n  var d1 = (c2_practice.select('rt').mean() - c1_practice.select('rt').mean()) / sd1;\n  var d2 = (c2_test.select('rt').mean()     - c1_test.select('rt').mean())     / sd2;\n  var d = (d1 + d2) / 2;\n\n  return \"<h2>You're done — thank you!</h2>\" +\n    \"<p>When <strong>Flowers</strong> and <strong>Pleasant</strong> were paired, \" +\n    \"your average response time was <strong>\" + Math.floor(mean_c1) + \" ms</strong>.</p>\" +\n    \"<p>When <strong>Insects</strong> and <strong>Pleasant</strong> were paired, \" +\n    \"your average response time was <strong>\" + Math.floor(mean_c2) + \" ms</strong>.</p>\" +\n    \"<p>Your D-score is <strong>\" + d.toFixed(2) + \"</strong>.</p>\" +\n    \"<p style='font-size:0.85em;color:#555'>\" +\n    \"A positive score suggests a stronger association between Flowers and Pleasant. \" +\n    \"A negative score suggests a stronger association between Insects and Pleasant. \" +\n    \"Scores above 0.15 are slight, above 0.35 moderate, above 0.65 strong.</p>\";\n"
+      },
+      "extensions": {},
+      "node_type": "trial",
+      "plugin": "html-button-response"
+    }
+  ],
+  "socho_version": 1,
+  "title": "IAT"
+}
