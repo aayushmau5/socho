@@ -44,9 +44,12 @@ On the instance:
 
 On the Stampede machine:
 
-3. Paste the `export` lines, point `SOCHO_BASE_URL` at the instance, and run the scenario. Use `https`: the release redirects plain HTTP for any host but localhost.
+3. Set the env vars, then run the scenario. The scenario reads the study IDs and account count from env vars, so paste the three `export` lines the seed printed in step 2. Point `SOCHO_BASE_URL` at the instance, using `https`: the release redirects plain HTTP for any host but localhost. [Env vars](#env-vars) lists every var.
 
    ```bash
+   export SOCHO_PUBLIC_STUDY_ID=...  # from the seed output
+   export SOCHO_CLIENT_STUDY_ID=...  # from the seed output
+   export SOCHO_ACCOUNTS=...         # from the seed output
    export SOCHO_BASE_URL=https://loadtest.socho.example.com
    mix stampede.run loadtest/participant.exs
    ```
@@ -83,9 +86,12 @@ Useful flags:
    SOCHO_DB=socho_loadtest mix phx.server
    ```
 
-4. In another terminal, paste the `export` lines and run the scenario.
+4. In another terminal, set the env vars and run the scenario. Paste the three `export` lines the seed printed in step 2: without them the scenario stops with a missing env var error. [Env vars](#env-vars) lists every var.
 
    ```bash
+   export SOCHO_PUBLIC_STUDY_ID=...  # from the seed output
+   export SOCHO_CLIENT_STUDY_ID=...  # from the seed output
+   export SOCHO_ACCOUNTS=...         # from the seed output
    export SOCHO_BASE_URL=http://localhost:4000
    mix stampede.run loadtest/participant.exs
    ```
