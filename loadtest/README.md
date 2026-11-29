@@ -54,11 +54,11 @@ On the Stampede machine:
    mix stampede.run loadtest/participant.exs
    ```
 
-The default run ramps up to 500 VUs over 60s, holds for 2 minutes, then ramps down. It exits with status 1 when a threshold fails. The stages and thresholds are in `options/0` in `participant.exs`.
+The default run ramps up to 500 VUs over 60s, holds for 2 minutes, then ramps down. VUs still taking the study at the end finish their visit and submit, for up to 2 minutes more. It exits with status 1 when a threshold fails. The stages and thresholds are in `options/0` in `participant.exs`.
 
 Useful flags:
 
-- `--vus 10 --duration 30s`: a small, quick run
+- `--vus 10 --duration 30s`: a small, quick run. Pair it with `SOCHO_THINK_SECONDS=1-3`, or each VU spends 30-90s on the study and the run waits that long for its submission.
 - `--dashboard`: live charts at http://127.0.0.1:4040
 - `--find-limit`: adds VUs until a threshold breaks, and reports the most that held
 

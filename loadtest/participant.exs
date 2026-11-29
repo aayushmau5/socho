@@ -50,6 +50,9 @@ defmodule Socho.Load.Participant do
       # 2. for the next 2 minutes, stay at 500 users
       # 3. over the last 10 seconds, drop from 500 to 0 users
       stages: [{[second: 60], 500}, {[minute: 2], 500}, {[second: 10], 0}],
+      # A VU stopped by the ramp down or the end of the run finishes its
+      # current visit first, so its submit is recorded.
+      graceful_stop: [minute: 2],
       # Pass and fail rules
       thresholds: [
         # Speed rules
