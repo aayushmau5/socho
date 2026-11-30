@@ -2,6 +2,8 @@
 
 Simulates participants taking an IAT study, using [Stampede](https://hex.pm/packages/stampede).
 
+If you are new to load testing or Stampede, we recommend reading [the load testing dev guide](../docs/dev-guides/08-load-testing.md) first.
+
 - `Socho.LoadTest.Seed` (in `lib/socho/load_test/`) creates a client, two IAT studies (one public, one for the client) and participant accounts. Both studies come from `priv/load_test/iat_study.json`. It ships in the release, so a deployed instance can seeds itself.
 - `participant.exs` is the scenario. Each virtual user (VU) is one visitor: it opens a study, loads its JS and CSS, waits while the study runs, and submits the results. Half the visits log in first and take the client study instead of the public one.
 - `iat_submission.json` is the results every VU posts: the rows jsPsych sends when a participant finishes the study in `iat_study.json`.
