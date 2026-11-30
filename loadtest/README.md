@@ -96,6 +96,32 @@ Useful flags:
    mix stampede.run loadtest/participant.exs
    ```
 
+## Metrics
+
+The report shows a timing for each of these. The [load testing dev guide](../docs/dev-guides/08-load-testing.md#reading-the-report) explains how to read them.
+
+| Metric | What it times |
+|---|---|
+| `study.page` | `GET /study/:id`, the study page |
+| `study.asset` | Each JS and CSS file the page links |
+| `study.submit` | `POST /study/:id/user-data`, saving the results |
+| `login.post` | `POST /users/log-in` |
+| `live.page`, `live.join`, `live.event`, `ws.connect` | Recorded by Stampede's LiveView client during login and the dashboard visit |
+| `iteration` | A whole visit, including the 30-90s wait. Expect about a minute |
+
+## Errors
+
+A failed visit shows up under `iteration.errors`, with one of these messages in the report's errors list:
+
+| Message | Cause | Fix |
+|---|---|---|
+| `used every seeded account` | Each signed-in visit uses a new account, and they ran out | Reseed with more `accounts:` and update `SOCHO_ACCOUNTS` |
+| `account already submitted: reseed before each run` | An account submitted in an earlier run | Reseed before every run |
+| `check "study page is 200" failed with status 404` | Wrong study ID | Paste the `export` lines from the latest seed |
+| `check "logged in" failed with status ...` | Login didn't redirect to `/dashboard` | Check the seed ran on the same database the server uses |
+| `check "..." failed with status 500` | The server crashed on that request | Read the server logs |
+| `participant failed: ...` | Anything else, such as a timeout or a closed connection | Read the reason. Timeouts under load mean the server is overloaded |
+
 ## Env vars
 
 | Var | Used by | Default | What it does |
@@ -109,7 +135,6 @@ Useful flags:
 
 ## Notes
 
-- Every logged-in visit uses a new account. When they run out, iterations fail with "used every seeded account". Reseed with more `accounts` and update `SOCHO_ACCOUNTS`.
 - The seed keeps existing studies. If you change `priv/load_test/iat_study.json`, run `Socho.LoadTest.Seed.clear()` before reseeding, and export the new IDs. It deletes the seeded studies, accounts and client, and refuses any database without `loadtest` in its name.
 
   ```bash
